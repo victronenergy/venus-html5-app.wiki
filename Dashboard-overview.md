@@ -19,7 +19,7 @@ N/{portalId}/vebus/{vebusInstanceId}/Ac/ActiveIn/ActiveInput
 //  0 = ACin-1, 1 = ACin-2, 240 is none (inverting).
 ```
 
-Based on which ACin is active, show the "Shore Power" / "Generator" / "Inverting".
+Based on which ACin is active, show the title: "Shore Power" / "Generator" / "Inverting".
 
 [ ] Check - what do we want to show when inverting?
 
@@ -78,7 +78,9 @@ N/{portalId}/vebus/{vebusInstanceId}/ProductId
 ```
 
 Then, mask the Product id with `0xFF00`
+
 If the result is `0x1900` or `0x2600` it is an EU model (230VAC)
+
 If the result is `0x2000` or `0x2700` it is an US model (120VAC)
 
 Default values for US/EU are: 
@@ -104,4 +106,117 @@ Check if the current limit is adjustable from:
 
 ```
 N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimitIsAdjustable
+```
+
+[ ] What to do if the system does not have version 415+?
+
+# Inverter charger
+
+[[images/inverter-charger/mode-editable.png|width=500px]]
+
+
+## Status
+
+Read the status from:
+
+```
+N/{portalId}/system/0/SystemState/State
+```
+
+Values:
+
+0 - "Off"
+1 - "Low power"
+2 - "VE.Bus Fault condition"
+3 - "Bulk charging"
+4 - "Absorption charging"
+5 - "Float charging"
+6 - "Storage mode"
+7 - "Equalisation charging"
+8 - "Passthru"
+9 - "Inverting"
+10 - "Assisting"
+256 - "Discharging"
+257 - "Sustain"
+
+## Mode
+
+Read the mode from:
+
+```
+N/{portalId}/vebus/{vebusInstanceId}/Mode
+```
+
+1 - "Charger only"
+2 - "Inverter only"
+3 - "ON"
+4 - "OFF"
+
+## Mode is adjustable
+
+[[images/inverter-charger/mode-not-adjustable.png|width=500px]]
+
+Topic to check if mode is adjustable is:
+
+```
+N/{portalId}/vebus/{vebusInstanceId}/ModeIsAdjustable
+```
+
+[ ] How should we display the box when mode is not adjustable? 
+[ ] Do we need to add a button for "Inverter only" as well?
+
+# Battery
+
+[[images/battery.png|width=500px]]
+
+Topics for displayed data:
+```
+N/{portalId}/system/0/Dc/Battery/Current
+N/{portalId}/system/0/Dc/Battery/Power
+N/{portalId}/system/0/Dc/Battery/Voltage
+N/{portalId}/system/0/Dc/Battery/Soc
+N/{portalId}/system/0/Dc/Battery/State
+```
+
+# AC Loads
+
+[[images/ac-loads.png|width=500px]]
+
+## Current
+
+Sum of the three phases: 
+
+```
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/I
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L2/I
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/I
+```
+
+## Power
+
+[ ] What channel to use here? Made a note to not use `N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/P`. Is this correct?
+
+## Voltage
+
+```
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/V
+```
+
+# DC Loads
+
+[[images/dc-loads.png|width=500px]]
+
+## Current
+
+Divide the DC system power by DC battery voltage
+
+```
+N/{portalId}/system/0/Dc/System/Power
+N/{portalId}/system/0/Dc/Battery/Voltage
+```
+
+## Power
+
+```
+N/{portalId}/system/0/Dc/System/Power
 ```
