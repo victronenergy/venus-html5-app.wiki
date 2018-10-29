@@ -194,6 +194,12 @@ N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/I
 
 ## Power
 
+```
+N/{portalId}/system/0/Ac/ConsumptionOnOutput/L1/Power
+N/{portalId}/system/0/Ac/ConsumptionOnOutput/L2/Power
+N/{portalId}/system/0/Ac/ConsumptionOnOutput/L3/Power
+```
+
 [ ] What channel to use here? Made a note to not use `N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/P`. Is this correct?
 
 ## Voltage
