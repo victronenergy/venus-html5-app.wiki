@@ -90,14 +90,6 @@ USAmperage = [10, 15, 20, 30, 50, 100]
 EUAmperage = [6, 10, 13, 16, 25, 32, 63]
 ```
 
-Each device also has a max value. It can be determined by reading from:
-
-```
-N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimitGetMax
-```
-
-Based on this, only suggestions that fit in the Max limit should be displayed in the popup.
-
 ## Limit is not adjustable
 
 [[images/shore-power-limit/shore-limit-not-adjustable.png|width=500px]]
