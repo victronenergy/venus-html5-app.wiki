@@ -19,6 +19,15 @@ Expected info in the HTML5 app:
 * inverter
 * TBD
 
+* AC Inputs will be configured as not available; Does it make sense to configure the "Shore input limit" for Navetta? TBD [waiting for input]. Until further notice, no, do not display.
+
+* Multiple chargers are available:  
+** the 2 chargers will likely be in parallel, so they would appear as one big charger instead of two separate ones
+** there will also not be any button as well on the "box"; so just showing "Connected" or not
+
+* Multiple inverters are available:
+** you should see only one inverter.
+
 **B) Single BMV-700**
 Settings:
 - Has DC system enabled
