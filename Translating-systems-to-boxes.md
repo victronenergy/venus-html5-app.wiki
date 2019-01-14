@@ -1,0 +1,81 @@
+This page lists what sort of Victron systems (= product combinations) are compatible with the html5 UI; and how the UI renders them in the various combinations.
+
+## 1. Supported device combinations
+
+* Battery (1 or more)
+* Inverter/charger (0 or 1)
+* Charger (0 or more)
+* Inverter (0 or more)
+* Solar (0 or 1)
+
+Devices not shown are:
+* Tanks: they'll be already shown else where on a Marine MFD; mostly in the native MFD UI.
+
+## 2. Devices; and how they translate into boxes
+
+### 2.1 Inverter/charger
+
+
+### 2.2 Chargers
+
+For each com.victronenergy.charger on the D-Bus; show a box with its state and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
+
+### 2.3 Inverters
+
+For each com.victronenergy.inverter on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
+
+
+### 2.4 Battery
+
+A box that shows the main battery; and if available; also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in TOPICS.md and the dbus page on venus github wiki.
+
+### 2.5 Solar
+
+Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (/Dc/Pv/Power), and the output current (/Dc/Pv/Current).
+
+## 3. More generic boxes that show some times
+
+### 3.1 Shore power 
+
+Combination of user configuration (AC Input type configuration) and information from the inverter/charger
+
+### 3.2 Generator
+
+Combination of user configuration (AC Input type configuration) and information from the inverter/charger
+
+### 3.3 AC Loads
+
+Is shown when there are AC loads: `com.victronenergy.system / AcLoads`. In practice this means that they'll be shown when there is an inverter or inverter/charger installed.
+
+### 3.4 DC Loads
+
+Is shown when there are DC loads: `com.victronenergy.system / DcLoads`.
+
+## 4. Custom names (labels)
+
+* Most devices can be given a name by the installer.
+* On D-Bus they are available on the /CustomName path.
+* Documentation is [here](https://github.com/victronenergy/venus/wiki/dbus#generic-paths) and [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths)
+
+Logic to use: if there is a Custom name: show it. If not, and there is only one battery, show Battery when its /0, and show Starter battery when its channel /1.
+
+## 5. What to hide on small screens; like split-screens
+
+When going to smaller screen sizes; data can be hidden and/or shown less nicely.
+
+Data that can be hidden, in order of high to low importance:
+
+* Main battery
+* Other batteries
+* AC loads
+* DC loads 
+
+It's OK to only show the controls (on/off & input current limit) if the area is large enough.
+
+## 6. Small systems vs large systems
+
+The role of the html5 app is to be a dependable simple mechanism to show the Victron system status.
+
+The user is of a different type between them. For a small system, a privately owned small boat; the user is a consumer. For large systems  like that, its (typically) a power user and/or even professional crew. That will have, besides this app, a custom SCADA type designed system.
+
+Therefore: for large systems, the aesthetics and keeping it simple and possible to understand at a *first* glance become less important. So, less focus on looking nice and simple when comparing to a simple boat with one inverter/charger and a BMV; where the html5-app is the only interface.
