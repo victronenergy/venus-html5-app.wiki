@@ -34,7 +34,7 @@ A box that shows the main battery; and if available; also data from the rest of 
 
 Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (/Dc/Pv/Power), and the output current (/Dc/Pv/Current).
 
-## 3. More generic boxes that show some times
+## 3. More generic boxes that show contionally
 
 ### 3.1 Shore power 
 
