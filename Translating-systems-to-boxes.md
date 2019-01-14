@@ -28,7 +28,7 @@ For each com.victronenergy.charger on the D-Bus; show a box with its state and o
 
 For each com.victronenergy.inverter on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
 
-### 2.5 Solar
+### 2.4 Solar
 
 Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (/Dc/Pv/Power), and the output current (/Dc/Pv/Current).
 
