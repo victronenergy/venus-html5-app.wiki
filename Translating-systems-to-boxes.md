@@ -1,6 +1,6 @@
 This page lists what sort of Victron systems (= product combinations) are compatible with the html5 UI; and how the UI renders them in the various combinations.
 
-## 1. Supported device combinations
+## 1. Accepted device combinations
 
 * Battery (1 or more)
 * Inverter/charger (0 or 1)
