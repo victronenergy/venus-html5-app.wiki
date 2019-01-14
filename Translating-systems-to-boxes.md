@@ -8,6 +8,8 @@ This page lists what sort of Victron systems (= product combinations) are compat
 * Inverter (0 or more)
 * Solar (0 or 1)
 
+Having a BMV or other battery monitor is mandatory; and relied upon in the design. For example the DC Loads box requires it.
+
 Devices not shown are:
 * Tanks: they'll be already shown else where on a Marine MFD; mostly in the native MFD UI.
 
@@ -25,30 +27,29 @@ For each com.victronenergy.charger on the D-Bus; show a box with its state and o
 
 For each com.victronenergy.inverter on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
 
-
-### 2.4 Battery
-
-A box that shows the main battery; and if available; also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in TOPICS.md and the dbus page on venus github wiki.
-
 ### 2.5 Solar
 
 Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (/Dc/Pv/Power), and the output current (/Dc/Pv/Current).
 
-## 3. More generic boxes that show contionally
+## 3. More generic boxes that show conditionally
 
-### 3.1 Shore power 
+### 3.1 Batteries
+
+A box that shows the main battery and, if available, also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in TOPICS.md and the dbus page on venus github wiki.
+
+### 3.2 Shore power 
 
 Combination of user configuration (AC Input type configuration) and information from the inverter/charger
 
-### 3.2 Generator
+### 3.3 Generator
 
 Combination of user configuration (AC Input type configuration) and information from the inverter/charger
 
-### 3.3 AC Loads
+### 3.4 AC Loads
 
 Is shown when there are AC loads: `com.victronenergy.system / AcLoads`. In practice this means that they'll be shown when there is an inverter or inverter/charger installed.
 
-### 3.4 DC Loads
+### 3.5 DC Loads
 
 Is shown when there are DC loads: `com.victronenergy.system / DcLoads`.
 
