@@ -15,6 +15,7 @@ Devices not shown are:
 
 ### 2.1 Inverter/charger
 
+TBD. Should contain at least state, input current limit setting and on/off/charger-only switch.
 
 ### 2.2 Chargers
 
