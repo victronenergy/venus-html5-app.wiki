@@ -22,21 +22,21 @@ TBD. Should contain at least state, input current limit setting and on/off/charg
 
 ### 2.2 Chargers
 
-For each com.victronenergy.charger on the D-Bus; show a box with its state and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
+For each `com.victronenergy.charger` on the D-Bus; show a box with its state, input current limit (if present) and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
 
 ### 2.3 Inverters
 
-For each com.victronenergy.inverter on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
+For each `com.victronenergy.inverter` and `com.victronenergy.vebus, with /Ac/NumberOfInputs == 0` on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
 
 ### 2.4 Solar
 
-Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (/Dc/Pv/Power), and the output current (/Dc/Pv/Current).
+Solar-charger: box that is present when there are one or more Solar-charger installed. Data is already available from System-calc: the total power coming from solar. Data to be shown is output power (`/Dc/Pv/Power`), and the output current (`/Dc/Pv/Current`).
 
 ## 3. Generic boxes that show conditionally
 
 ### 3.1 Batteries
 
-A box that shows the main battery and, if available, also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in TOPICS.md and the dbus page on venus github wiki.
+A box that shows the main battery and, if available, also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in [TOPICS.md](https://github.com/victronenergy/venus-html5-app/blob/master/TOPICS.md) and the [dbus page](https://github.com/victronenergy/venus/wiki/dbus) on venus github wiki.
 
 ### 3.2 Shore power 
 
