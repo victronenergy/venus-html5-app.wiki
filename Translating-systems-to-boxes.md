@@ -39,19 +39,19 @@ Solar-charger: box that is present when there are one or more Solar-charger inst
 
 A box that shows the main battery and, if available, also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in [TOPICS.md](https://github.com/victronenergy/venus-html5-app/blob/master/TOPICS.md) and the [dbus page](https://github.com/victronenergy/venus/wiki/dbus) on venus github wiki.
 
-### 3.2 Shore power 
+### 3.2 Shore power & Generator
 
 Combination of user configuration (AC Input type configuration) and information from the inverter/charger
 
-### 3.3 Generator
+This box is shown when TBD/HEIKKI.
 
-Combination of user configuration (AC Input type configuration) and information from the inverter/charger
+It changes its name and icon between Generator and Shore power when TBD/HEIKKI.
 
-### 3.4 AC Loads
+### 3.3 AC Loads
 
 Is shown when there are AC loads: `com.victronenergy.system / AcLoads`. In practice this means that they'll be shown when there is an inverter or inverter/charger installed.
 
-### 3.5 DC Loads
+### 3.4 DC Loads
 
 Is shown when there are DC loads: `com.victronenergy.system / DcLoads`.
 
