@@ -43,9 +43,9 @@ A box that shows the main battery and, if available, also data from the rest of 
 
 Combination of user configuration (AC Input type configuration) and information from the inverter/charger
 
-This box is shown when TBD/HEIKKI.
+This box is shown when there is AC input to the system (from shore or generator) and the inputs are configured in the system.
 
-It changes its name and icon between Generator and Shore power when TBD/HEIKKI.
+It changes its name and icon between Generator and Shore power based on the active input settings and the current active input.
 
 ### 3.3 AC Loads
 
@@ -61,7 +61,7 @@ Is shown when there are DC loads: `com.victronenergy.system / DcLoads`.
 * On D-Bus they are available on the /CustomName path.
 * Documentation is [here](https://github.com/victronenergy/venus/wiki/dbus#generic-paths) and [here](https://www.victronenergy.com/live/open_source:ccgx:d-bus#object-paths)
 
-Logic to use: if there is a Custom name: show it. If not, and there is only one battery, show Battery when its /0, and show Starter battery when its channel /1.
+Logic to use: if there is a Custom name: show it. If not, show product name / generic title.
 
 ## 5. What to hide on small screens; like split-screens
 
