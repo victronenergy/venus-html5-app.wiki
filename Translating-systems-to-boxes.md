@@ -13,6 +13,7 @@ Having a BMV or other battery monitor is mandatory; and relied upon in the desig
 Devices not shown are:
 * Tanks: they'll be already shown else where on a Marine MFD; mostly in the native MFD UI.
 * Digital inputs
+* Analog inputs (temperature measurements)
 
 ## 2. Devices; and how they translate into boxes
 
