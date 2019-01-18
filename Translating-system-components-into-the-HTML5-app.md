@@ -19,15 +19,20 @@ Devices not shown are:
 
 ### 2.1 Inverter/charger
 
-TBD. Should contain at least state, input current limit setting and on/off/charger-only switch.
+Information about the inverter/charger is split among three boxes:
+* The "Shore power / Generator" box shows info about the currently active source; When "Shore power" is active, the button to change the "shore power input limit" also becomes available
+* The "AC Loads" box shows info about the current consumption directly from the multi (i.e. not from system); If 3 phase current is used, it will show consumption per phases
+* The "Inverter/charger" box shows the state and the "On/Off/Charger only" switch. If the "ModeIsAdjustable" setting is disabled, then the buttons will be disabled as well.
+
+More details about what topics are used for each setting are available in [TOPICS.md](https://github.com/victronenergy/venus-html5-app/blob/master/TOPICS.md).
 
 ### 2.2 Chargers
 
-For each `com.victronenergy.charger` on the D-Bus; show a box with its state, input current limit (if present) and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
+For each `com.victronenergy.charger` on the D-Bus, the app shows a box with its state, input current limit (if present) and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
 
 ### 2.3 Inverters
 
-For each `com.victronenergy.inverter` and `com.victronenergy.vebus, with /Ac/NumberOfInputs == 0` on the D-Bus; show a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
+For each `com.victronenergy.inverter` and `com.victronenergy.vebus, with /Ac/NumberOfInputs == 0` on the D-Bus,  the app shows a box that has state and its switch. Details in the [How to show an inverter issue](https://github.com/victronenergy/venus-html5-app/issues/86).
 
 ### 2.4 Solar
 
@@ -49,11 +54,12 @@ It changes its name and icon between Generator and Shore power based on the acti
 
 ### 3.3 AC Loads
 
-Is shown when there are AC loads: `com.victronenergy.system / AcLoads`. In practice this means that they'll be shown when there is an inverter or inverter/charger installed.
+Is shown when there is an inverter/charger installed: `com.victronenergy.vebus with /Ac/NumberOfInputs != 0`. 
 
 ### 3.4 DC Loads
 
-Is shown when there are DC loads: `com.victronenergy.system / DcLoads`.
+Is always shown. If "DC System" setting is disabled, shows a message to enable it.
+TBD. Is this ok? Or should we just hide it if "DC System" is disabled?
 
 ## 4. Custom names (labels)
 
