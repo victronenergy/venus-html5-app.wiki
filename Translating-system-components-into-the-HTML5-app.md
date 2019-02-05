@@ -86,6 +86,8 @@ It's OK to only show the controls (on/off & input current limit) if the area is 
 
 The role of the html5 app is to be a dependable simple mechanism to show the Victron system status.
 
-The user is of a different type between them. For a small system, a privately owned small boat; the user is a consumer. For large systems  like that, its (typically) a power user and/or even professional crew. That will have, besides this app, a custom SCADA type designed system.
+And it needs to cater to different use cases. The two extremes:
 
-Therefore: for large systems, the aesthetics and keeping it simple and possible to understand at a *first* glance become less important. So, less focus on looking nice and simple when comparing to a simple boat with one inverter/charger and a BMV; where the html5-app is the only interface.
+For a small system, a privately owned small boat; the user is a consumer. Aesthetics is important (for example that boat photo at upper right in first design); and being able to understand it all at first glance, even if you only see it once a year on your summer holiday.
+
+For large systems, the user is (typically) a power user and/or even professional crew. That will have, besides this app, a custom SCADA type designed system. Therefore: the aesthetics and keeping it simple and possible to understand at a *first* glance become less important. Having all the values (even if many) organised in one screen is the key for those users.
