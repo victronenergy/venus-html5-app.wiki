@@ -19,8 +19,13 @@ Devices not shown are:
 
 ### 2.1 Inverter/charger
 
-Information about the inverter/charger is split among three boxes:
-* The "Shore power / Generator" box shows info about the currently active source; When "Shore power" is active, the button to change the "shore power input limit" also becomes available
+Information about the inverter/charger consists of three things:
+* ~The "Shore power / Generator" box shows info about the currently active source; When "Shore power" is active, the button to change the "shore power input limit" also becomes available~
+* The "Shore power / Generator" box needs to be shown once for each configured input. The installer configures the inputs in Settings -> System Setup. And in localsettings its available as `/settings/0/Settings/SystemSetup/AcInput1` and 2.
+  * The name shown depends on how its been configured (as Generator, Shore, etc) in that system menu.
+  * The input current limit needs to be always shown; when adjustable, it must be shown as a button that can be pressed to modify it. When not adjustable; just show the number.
+  * When the Shore is not active; say `Unplugged`; when active; show Voltage, Current and Power.
+  * When the Generator is not active; say `Stopped`; when active; show Voltage, Current and Power.
 * The "AC Loads" box shows info about the current consumption directly from the multi (i.e. not from system); If 3 phase current is used, it will show consumption per phases
 * The "Inverter/charger" box shows the state and the "On/Off/Charger only" switch. If the "ModeIsAdjustable" setting is disabled, then the buttons will be disabled as well.
 
@@ -44,19 +49,11 @@ Solar-charger: box that is present when there are one or more Solar-charger inst
 
 A box that shows the main battery and, if available, also data from the rest of the batteries. Data is taken from the /Batteries path in systemcalc. Details in [TOPICS.md](https://github.com/victronenergy/venus-html5-app/blob/master/TOPICS.md) and the [dbus page](https://github.com/victronenergy/venus/wiki/dbus) on venus github wiki.
 
-### 3.2 Shore power & Generator
-
-Combination of user configuration (AC Input type configuration) and information from the inverter/charger
-
-This box is shown when there is AC input to the system (from shore or generator) and the inputs are configured in the system.
-
-It changes its name and icon between Generator and Shore power based on the active input settings and the current active input.
-
-### 3.3 AC Loads
+### 3.2 AC Loads
 
 Is shown when there is an inverter/charger installed: `com.victronenergy.vebus with /Ac/NumberOfInputs != 0`. 
 
-### 3.4 DC Loads
+### 3.3 DC Loads
 
 Is always shown. If "DC System" setting is disabled, shows a message to enable it.
 TBD. Is this ok? Or should we just hide it if "DC System" is disabled?
