@@ -33,13 +33,21 @@ More details about what topics are used for each setting are available in [TOPIC
 
 ### 2.2 Chargers
 
-For each `com.victronenergy.charger` on the D-Bus, the app shows a box with:
-* its state (off, bulk, absorption, and-so-forth)
-* input current limit (if path is present)
-* output currents
-* on/off button (if path is present)
+For every charger on D-Bus, show a box in the ui. Chargers can be found on D-Bus under `com.victronenergy.charger`. There is no information about chargers that you need to take from `com.victronenergy.system`.
 
-Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
+D-Bus Spec is here: https://github.com/victronenergy/venus/wiki/dbus#ac-chargers
+
+The box should contain this information:
+
+- The state  (Off, Bulk, Absorption, and so forth)
+- The switch (on/off), if available on D-Bus. There is no `ModeIsAdjustable` for chargers. It is always adjustable; as long as available on D-Bus: some models might not have an on/off switch.
+- The AC input current limit; if available on D-Bus. There is no `IsAdjustable` for this for chargers; it is always adjustable; as long as available on D-Bus.
+- Charge current (DC Amps), can be 1 or 3 currents to show. We have chargers with one output, and chargers with 3 outputs.
+- We're not going to show voltages; because its already part of the batteries box.
+
+So, this means, depending on how many chargers are in the system; the user will see multiple boxes; one for each of them.
+
+In case of advanced chargers like the Skylla-i; two physical devices be paralleld in their wiring: together charge one sept of batteries. This is handled in its driver on Venus; and on D-Bus they will shown as one.
 
 ### 2.3 Inverters
 
