@@ -40,7 +40,7 @@ D-Bus Spec is here: https://github.com/victronenergy/venus/wiki/dbus#ac-chargers
 The box should contain this information:
 
 - The state  (Off, Bulk, Absorption, and so forth)
-- The switch (on/off), if available on D-Bus. There is no `ModeIsAdjustable` for chargers. It is always adjustable; as long as available on D-Bus: some models might not have an on/off switch.
+- The switch (on/off), if available on D-Bus (`/Mode`). There is no `ModeIsAdjustable` for chargers. It is always adjustable; as long as available on D-Bus: some models might not have an on/off switch.
 - The AC input current limit; if available on D-Bus. There is no `IsAdjustable` for this for chargers; it is always adjustable; as long as available on D-Bus.
 - Charge current (DC Amps), can be 1 or 3 currents to show. We have chargers with one output, and chargers with 3 outputs.
 - We're not going to show voltages; because its already part of the batteries box.
