@@ -33,7 +33,13 @@ More details about what topics are used for each setting are available in [TOPIC
 
 ### 2.2 Chargers
 
-For each `com.victronenergy.charger` on the D-Bus, the app shows a box with its state, input current limit (if present) and output currents. Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
+For each `com.victronenergy.charger` on the D-Bus, the app shows a box with:
+* its state (off, bulk, absorption, and-so-forth)
+* input current limit (if path is present)
+* output currents
+* on/off button (if path is present)
+
+Details in the [How to show a charger issue](https://github.com/victronenergy/venus-html5-app/issues/85).
 
 ### 2.3 Inverters
 
