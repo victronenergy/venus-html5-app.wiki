@@ -69,8 +69,13 @@ Is shown when there is an inverter/charger installed: `com.victronenergy.vebus w
 
 ### 3.3 DC Loads
 
-Is always shown. If "DC System" setting is disabled, shows a message to enable it.
-TBD. Is this ok? Or should we just hide it if "DC System" is disabled?
+Shows current & power.
+
+Is shown when `system /Dc/System/Power` is available on D-Bus. Otherwise; hide it.
+
+Current is calculated by dividing the power by the main battery voltage.
+
+Todo: Systemcalc will need to get logic to either publish/not publish that path.
 
 ## 4. Custom names (labels)
 
