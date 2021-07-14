@@ -2,20 +2,20 @@
 
 ##  2 x Skylla-i + 2 x Phoenix + BMV-700  (Absolut Navetta 68)
 
-[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=1000px]]
+[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=900px]]
 
 Simulation A in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ##  Quattro + BMV + Generator
 
-[[images/configurations/configuration-l-quattro-shore.png|width=1000px]]
-[[images/configurations/configuration-l-quattro-generator.png|width=1000px]]
+[[images/configurations/configuration-l-quattro-shore.png|width=900px]]
+[[images/configurations/configuration-l-quattro-generator.png|width=900px]]
 
 Simulation L in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ## MultiPlus + Solar + Battery
 
-[[images/configurations/configuration-z-mutiplus-1-battery.png|width=1000px]]
+[[images/configurations/configuration-z-mutiplus-1-battery.png|width=900px]]
 
 Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
 
@@ -25,11 +25,9 @@ Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ## Current
 
-Divide the DC system power by DC battery voltage
-
 ```
-N/{portalId}/system/0/Dc/System/Power
 N/{portalId}/system/0/Dc/Battery/Voltage
+N/{portalId}/system/0/Dc/Battery/Current
 ```
 
 ## Power
@@ -37,6 +35,52 @@ N/{portalId}/system/0/Dc/Battery/Voltage
 ```
 N/{portalId}/system/0/Dc/System/Power
 ```
+
+# AC Loads
+
+[[images/ac-loads.png|width=500px]]
+[[images/ac-loads-3-phase.png|width=500px]]
+
+
+## Current
+
+```
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/I
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L2/I
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/I
+```
+
+## Power
+
+```
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/P
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L2/P
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/P
+```
+
+## Voltage
+
+```
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/V
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L2/V
+N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/V
+```
+
+# Battery
+
+[[images/battery.png|width=500px]]
+[[images/batteries.png|width=500px]]
+
+Topics for the displayed data:
+```
+N/{portalId}/system/0/Dc/Battery/Current
+N/{portalId}/system/0/Dc/Battery/Power
+N/{portalId}/system/0/Dc/Battery/Voltage
+N/{portalId}/system/0/Dc/Battery/State
+N/{portalId}/system/0/Dc/Battery/Soc
+```
+
+
 
 # Active source
 
@@ -197,45 +241,3 @@ N/{portalId}/vebus/{vebusInstanceId}/ModeIsAdjustable
 [ ] How should we display the box when mode is not adjustable? 
 [ ] Do we need to add a button for "Inverter only" as well?
 
-# Battery
-
-[[images/battery.png|width=500px]]
-
-Topics for displayed data:
-```
-N/{portalId}/system/0/Dc/Battery/Current
-N/{portalId}/system/0/Dc/Battery/Power
-N/{portalId}/system/0/Dc/Battery/Voltage
-N/{portalId}/system/0/Dc/Battery/Soc
-N/{portalId}/system/0/Dc/Battery/State
-```
-
-# AC Loads
-
-[[images/ac-loads.png|width=500px]]
-
-## Current
-
-Sum of the three phases: 
-
-```
-N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/I
-N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L2/I
-N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/I
-```
-
-## Power
-
-```
-N/{portalId}/system/0/Ac/ConsumptionOnOutput/L1/Power
-N/{portalId}/system/0/Ac/ConsumptionOnOutput/L2/Power
-N/{portalId}/system/0/Ac/ConsumptionOnOutput/L3/Power
-```
-
-[ ] What channel to use here? Made a note to not use `N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/P`. Is this correct?
-
-## Voltage
-
-```
-N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/V
-```
