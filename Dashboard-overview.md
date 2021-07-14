@@ -94,9 +94,9 @@ N/{portalId}/system/0/Dc/Battery/Soc
 
 # Active source
 
+[[images/active-source/shore-power-unplugged.png]]
 [[images/active-source/shore-power.png]]
-[[images/active-source/generator.png]]
-[[images/active-source/inverting.png]]
+[[images/active-source/grid-input.png]]
 
 ## Active source name
 
@@ -113,20 +113,16 @@ N/{portalId}/vebus/{vebusInstanceId}/Ac/ActiveIn/ActiveInput
 //  0 = ACin-1, 1 = ACin-2, 240 is none (inverting).
 ```
 
-Based on which ACin is active, show the title: "Shore Power" / "Generator" / "Inverting".
-
-[ ] Check - what do we want to show when inverting?
+Based on which AC Input is active, show the title: "Shore Power" / "Grid Input"
 
 ## Voltage
 
-Read the voltage from:
 ```
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L1/V
 ```
 
 ## Current
 
-Sum the current of the three phases:
 ```
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L1/I
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L2/I
@@ -135,71 +131,32 @@ N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L3/I
 
 ## Power
 
-Sum the power of the three phases:
 ```
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L1/P
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L2/P
 N/{portalId}/vebus/{deviceInstanceId}/Ac/ActiveIn/L3/P
 ```
 
-# Shore power limit
+# Solar
 
-The user can see the currently selected limit. When clicking the button, a popup appears with values suggested for changing the amperage.
-
-Note: Paths for /CurrentLimit described below are only available starting from version 415 of the VE.Bus device.
-
-## Currently selected limit
-
-[[images/shore-power-limit/shore-power-limit.png]]
-
-First, determine which one of the inputs is configured to shore power as described above (ACin-1 or ACin-2).
-Then, based on that, read the value of:
+[[images/solar.png]]
 
 ```
-N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimit
+N/{portalId}/system/0/Dc/PV/Current
+N/{portalId}/system/0/Dc/PV/Power
 ```
 
-## List of amperage suggestions
+# Charger
 
-[[images/shore-power-limit/power-limit-suggestions.png]]
+[[images/charger.png]]
 
-The list of amperages displayed depends on whether the device is US based or EU based.
+# Inverter
 
-To determine that, get the product id from:
+[[images/inverter.png]]
 
-```
-N/{portalId}/vebus/{vebusInstanceId}/ProductId
-```
-
-Then, mask the Product id with `0xFF00`
-
-If the result is `0x1900` or `0x2600` it is an EU model (230VAC)
-
-If the result is `0x2000` or `0x2700` it is an US model (120VAC)
-
-Default values for US/EU are: 
-
-```
-USAmperage = [10, 15, 20, 30, 50, 100]
-EUAmperage = [6, 10, 13, 16, 25, 32, 63]
-```
-
-## Limit is not adjustable
-
-[[images/shore-power-limit/shore-limit-not-adjustable.png]]
-
-Check if the current limit is adjustable from:
-
-```
-N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimitIsAdjustable
-```
-
-[ ] What to do if the system does not have version 415+?
-
-# Inverter charger
+# Inverter / Charger
 
 [[images/inverter-charger/mode-editable.png]]
-
 
 ## Status
 
@@ -238,9 +195,9 @@ N/{portalId}/vebus/{vebusInstanceId}/Mode
 3 - "ON"
 4 - "OFF"
 
-## Mode is adjustable
+## Mode is not adjustable
 
-[[images/inverter-charger/mode-not-adjustable.png]]
+[[images/inverter-charger/adjustable.png]]
 
 Topic to check if mode is adjustable is:
 
@@ -248,6 +205,87 @@ Topic to check if mode is adjustable is:
 N/{portalId}/vebus/{vebusInstanceId}/ModeIsAdjustable
 ```
 
-[ ] How should we display the box when mode is not adjustable? 
-[ ] Do we need to add a button for "Inverter only" as well?
+## Shore power limit
+
+The user can see the currently selected limit. When clicking the button, a popup appears with values suggested for changing the amperage.
+
+Note: Paths for /CurrentLimit described below are only available starting from version 415 of the VE.Bus device.
+
+## Currently selected limit
+
+First, determine which one of the inputs is configured to shore power as described above (ACin-1 or ACin-2).
+Then, based on that, read the value of:
+
+```
+N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimit
+```
+
+## List of amperage suggestions
+
+EU:
+
+[[images/inverter-charger/current-limit-suggestions-eu.png]]
+
+US:
+
+[[images/inverter-charger/current-limit-suggestions-us.png]]
+
+The list of amperages displayed depends on whether the device is US based or EU based.
+
+To determine that, get the product id from:
+
+```
+N/{portalId}/vebus/{vebusInstanceId}/ProductId
+```
+
+Then, mask the Product id with `0xFF00`
+
+If the result is `0x1900` or `0x2600` it is an EU model (230VAC)
+
+If the result is `0x2000` or `0x2700` it is an US model (120VAC)
+
+Default values for US/EU are: 
+
+```
+USAmperage = [10, 15, 20, 30, 50, 100]
+EUAmperage = [6, 10, 13, 16, 25, 32, 63]
+```
+
+## Limit is not adjustable
+
+[[images/inverter-charger/current-limit-not-adjustable.png]]
+
+Check if the current limit is adjustable from:
+
+```
+N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimitIsAdjustable
+```
+
+# Generators
+
+[[images/generators/generator-stopped.png]]
+
+1 phase:
+
+[[images/generators/generator-1-phase.png]]
+
+3 phase:
+
+[[images/generators/generator-3-phase.png]]
+
+## Relay-controlled Generator
+
+[[images/generators/generator-relay.png]]
+
+Generator controls are shown when the relay function is 1 = GENERATOR_START_STOP for:
+
+```
+N/{portalId}/settings/0/Settings/Relay/Function
+```
+
+## Fischer Panda Genset
+
+[[images/generators/genset-fischer-panda.png]]
+
+
 
