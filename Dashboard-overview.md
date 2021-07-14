@@ -2,26 +2,26 @@
 
 ##  2 x Skylla-i + 2 x Phoenix + BMV-700  (Absolut Navetta 68)
 
-[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=900px]]
+[[images/configurations/configuration-a-charger-inverter-4-batteries.png]]
 
 Simulation A in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ##  Quattro + BMV + Generator
 
-[[images/configurations/configuration-l-quattro-shore.png|width=900px]]
-[[images/configurations/configuration-l-quattro-generator.png|width=900px]]
+[[images/configurations/configuration-l-quattro-shore.png]]
+[[images/configurations/configuration-l-quattro-generator.png]]
 
 Simulation L in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ## MultiPlus + Solar + Battery
 
-[[images/configurations/configuration-z-mutiplus-1-battery.png|width=900px]]
+[[images/configurations/configuration-z-mutiplus-1-battery.png]]
 
 Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 # DC Loads
 
-[[images/dc-loads.png|width=500px]]
+[[images/dc-loads.png]]
 
 ## Current
 
@@ -38,8 +38,8 @@ N/{portalId}/system/0/Dc/System/Power
 
 # AC Loads
 
-[[images/ac-loads.png|width=500px]]
-[[images/ac-loads-3-phase.png|width=500px]]
+[[images/ac-loads.png]]
+[[images/ac-loads-3-phase.png]]
 
 
 ## Current
@@ -68,8 +68,8 @@ N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/V
 
 # Battery
 
-[[images/battery.png|width=500px]]
-[[images/batteries.png|width=500px]]
+[[images/battery.png]]
+[[images/batteries.png]]
 
 Topics for the displayed data:
 ```
@@ -84,9 +84,9 @@ N/{portalId}/system/0/Dc/Battery/Soc
 
 # Active source
 
-[[images/active-source/shore-power.png|width=500px]]
-[[images/active-source/generator.png|width=500px]]
-[[images/active-source/inverting.png|width=500px]]
+[[images/active-source/shore-power.png]]
+[[images/active-source/generator.png]]
+[[images/active-source/inverting.png]]
 
 ## Active source name
 
@@ -140,7 +140,7 @@ Note: Paths for /CurrentLimit described below are only available starting from v
 
 ## Currently selected limit
 
-[[images/shore-power-limit/shore-power-limit.png|width=500px]]
+[[images/shore-power-limit/shore-power-limit.png]]
 
 First, determine which one of the inputs is configured to shore power as described above (ACin-1 or ACin-2).
 Then, based on that, read the value of:
@@ -151,7 +151,7 @@ N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimit
 
 ## List of amperage suggestions
 
-[[images/shore-power-limit/power-limit-suggestions.png|width=500px]]
+[[images/shore-power-limit/power-limit-suggestions.png]]
 
 The list of amperages displayed depends on whether the device is US based or EU based.
 
@@ -176,7 +176,7 @@ EUAmperage = [6, 10, 13, 16, 25, 32, 63]
 
 ## Limit is not adjustable
 
-[[images/shore-power-limit/shore-limit-not-adjustable.png|width=500px]]
+[[images/shore-power-limit/shore-limit-not-adjustable.png]]
 
 Check if the current limit is adjustable from:
 
@@ -188,7 +188,7 @@ N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimitIsAdjustable
 
 # Inverter charger
 
-[[images/inverter-charger/mode-editable.png|width=500px]]
+[[images/inverter-charger/mode-editable.png]]
 
 
 ## Status
@@ -230,7 +230,7 @@ N/{portalId}/vebus/{vebusInstanceId}/Mode
 
 ## Mode is adjustable
 
-[[images/inverter-charger/mode-not-adjustable.png|width=500px]]
+[[images/inverter-charger/mode-not-adjustable.png]]
 
 Topic to check if mode is adjustable is:
 
