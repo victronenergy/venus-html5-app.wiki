@@ -1,25 +1,23 @@
 # Example Configurations
 
-##  2 x Skylla-i chargers + 2 x VE.Bus Phoenix Inverter + BMV-700  (Absolut Navetta 68)
+##  2 x Skylla-i + 2 x Phoenix + BMV-700  (Absolut Navetta 68)
 
-[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=500px]]
+[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=1000px]]
 
 Simulation A in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ##  Quattro + BMV + Generator
 
-[[images/configurations/configuration-l-quattro-shore.png|width=500px]]
-[[images/configurations/configuration-l-quattro-generator.png|width=500px]]
+[[images/configurations/configuration-l-quattro-shore.png|width=1000px]]
+[[images/configurations/configuration-l-quattro-generator.png|width=1000px]]
 
 Simulation L in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 ## MultiPlus + Solar + Battery
 
-[[images/configurations/configuration-z-mutiplus-1-battery.png|width=500px]]
+[[images/configurations/configuration-z-mutiplus-1-battery.png|width=1000px]]
 
 Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
-
-## 
 
 # DC Loads
 
