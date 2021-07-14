@@ -209,9 +209,9 @@ N/{portalId}/vebus/{vebusInstanceId}/Mode
 3 - "ON"
 4 - "OFF"
 
-## Mode is not adjustable
+### Mode is not adjustable
 
-[[images/inverter-charger/adjustable.png]]
+[[images/inverter-charger/mode-not-adjustable.png]]
 
 Topic to check if mode is adjustable is:
 
@@ -225,7 +225,7 @@ The user can see the currently selected limit. When clicking the button, a popup
 
 Note: Paths for /CurrentLimit described below are only available starting from version 415 of the VE.Bus device.
 
-## Currently selected limit
+### Currently selected limit
 
 First, determine which one of the inputs is configured to shore power as described above (ACin-1 or ACin-2).
 Then, based on that, read the value of:
@@ -234,7 +234,7 @@ Then, based on that, read the value of:
 N/{portalId}/vebus/{vebusInstanceId}/Ac/In/{inputId}/CurrentLimit
 ```
 
-## List of amperage suggestions
+### List of amperage suggestions
 
 EU:
 
@@ -265,7 +265,7 @@ USAmperage = [10, 15, 20, 30, 50, 100]
 EUAmperage = [3, 6, 10, 13, 16, 25, 32, 63]
 ```
 
-## Limit is not adjustable
+### Limit is not adjustable
 
 [[images/inverter-charger/current-limit-not-adjustable.png]]
 
