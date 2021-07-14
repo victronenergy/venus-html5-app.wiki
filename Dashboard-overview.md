@@ -1,3 +1,45 @@
+# Example Configurations
+
+##  2 x Skylla-i chargers + 2 x VE.Bus Phoenix Inverter + BMV-700  (Absolut Navetta 68)
+
+[[images/configurations/configuration-a-charger-inverter-4-batteries.png|width=500px]]
+
+Simulation A in [venus-docker](https://github.com/victronenergy/venus-docker)
+
+##  Quattro + BMV + Generator
+
+[[images/configurations/configuration-l-quattro-shore.png|width=500px]]
+[[images/configurations/configuration-l-quattro-generator.png|width=500px]]
+
+Simulation L in [venus-docker](https://github.com/victronenergy/venus-docker)
+
+## MultiPlus + Solar + Battery
+
+[[images/configurations/configuration-z-mutiplus-1-battery.png|width=500px]]
+
+Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
+
+## 
+
+# DC Loads
+
+[[images/dc-loads.png|width=500px]]
+
+## Current
+
+Divide the DC system power by DC battery voltage
+
+```
+N/{portalId}/system/0/Dc/System/Power
+N/{portalId}/system/0/Dc/Battery/Voltage
+```
+
+## Power
+
+```
+N/{portalId}/system/0/Dc/System/Power
+```
+
 # Active source
 
 [[images/active-source/shore-power.png|width=500px]]
@@ -198,23 +240,4 @@ N/{portalId}/system/0/Ac/ConsumptionOnOutput/L3/Power
 
 ```
 N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L1/V
-```
-
-# DC Loads
-
-[[images/dc-loads.png|width=500px]]
-
-## Current
-
-Divide the DC system power by DC battery voltage
-
-```
-N/{portalId}/system/0/Dc/System/Power
-N/{portalId}/system/0/Dc/Battery/Voltage
-```
-
-## Power
-
-```
-N/{portalId}/system/0/Dc/System/Power
 ```
