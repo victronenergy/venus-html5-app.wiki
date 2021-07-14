@@ -19,6 +19,20 @@ Simulation L in [venus-docker](https://github.com/victronenergy/venus-docker)
 
 Simulation Z in [venus-docker](https://github.com/victronenergy/venus-docker)
 
+## Paginated Views
+
+Landscape:
+
+[[images/paginated-landscape.png]]
+
+Landscape mobile:
+
+[[images/paginated-landscape-mobile.png]]
+
+Portrait mobile:
+
+[[images/paginated-portrait-mobile.png]]
+
 # DC Loads
 
 [[images/dc-loads.png]]
@@ -156,7 +170,7 @@ N/{portalId}/system/0/Dc/PV/Power
 
 # Inverter / Charger
 
-[[images/inverter-charger/mode-editable.png]]
+[[images/inverter-charger/adjustable.png]]
 
 ## Status
 
@@ -248,7 +262,7 @@ Default values for US/EU are:
 
 ```
 USAmperage = [10, 15, 20, 30, 50, 100]
-EUAmperage = [6, 10, 13, 16, 25, 32, 63]
+EUAmperage = [3, 6, 10, 13, 16, 25, 32, 63]
 ```
 
 ## Limit is not adjustable
@@ -286,6 +300,4 @@ N/{portalId}/settings/0/Settings/Relay/Function
 ## Fischer Panda Genset
 
 [[images/generators/genset-fischer-panda.png]]
-
-
 
