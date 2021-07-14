@@ -7,6 +7,7 @@ This page lists what sort of Victron systems (= product combinations) are compat
 * Charger (0 or more)
 * Inverter (0 or more)
 * Solar (0 or 1)
+* Generators (0 or more)
 
 Having a BMV or other battery monitor is mandatory; and relied upon in the design. For example the DC Loads box requires it.
 
@@ -85,20 +86,7 @@ Todo: Systemcalc will need to get logic to either publish/not publish that path.
 
 Logic to use: if there is a Custom name: show it. If not, show product name / generic title.
 
-## 5. What to hide on small screens; like split-screens
-
-When going to smaller screen sizes; data can be hidden and/or shown less nicely.
-
-Data that can be hidden, in order of high to low importance:
-
-* Main battery
-* Other batteries
-* AC loads
-* DC loads 
-
-It's OK to only show the controls (on/off & input current limit) if the area is large enough.
-
-## 6. Small systems vs large systems
+## 5. Small systems vs large systems
 
 The role of the html5 app is to be a dependable simple mechanism to show the Victron system status.
 
