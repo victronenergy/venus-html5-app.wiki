@@ -39,8 +39,12 @@ N/{portalId}/system/0/Dc/System/Power
 # AC Loads
 
 [[images/ac-loads.png]]
+
+3 Phases
+
 [[images/ac-loads-3-phase.png]]
 
+2 Phases is also possible
 
 ## Current
 
@@ -68,18 +72,24 @@ N/{portalId]/vebus/{vebusInstanceId}/Ac/Out/L3/V
 
 # Battery
 
+Single battery:
+
 [[images/battery.png]]
+
+Multiple (paginated) batteries:
+
 [[images/batteries.png]]
 
-Topics for the displayed data:
+
+Topics for the displayed data for each battery:
+
 ```
 N/{portalId}/system/0/Dc/Battery/Current
 N/{portalId}/system/0/Dc/Battery/Power
 N/{portalId}/system/0/Dc/Battery/Voltage
-N/{portalId}/system/0/Dc/Battery/State
+N/{portalId}/system/0/Dc/Battery/State // Possible values: "Charging", "Discharging", "Idle"
 N/{portalId}/system/0/Dc/Battery/Soc
 ```
-
 
 
 # Active source
